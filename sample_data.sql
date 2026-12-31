@@ -1,4 +1,4 @@
-USE lab_loan;
+USE lab_loan_test;
 INSERT INTO categories (name) VALUES
  ('Rangkaian'), ('Elektronik'), ('Multimedia'), ('Perabot');
 -- quantity = unit yang boleh dipinjam sekarang | units available now
@@ -16,4 +16,4 @@ INSERT INTO loans (borrower_name, loan_date, returned_at) VALUES
  ('Badrul', '2026-12-08', NULL),
  ('Chong', '2026-12-10', NULL);
 INSERT INTO loan_items (loan_id, equipment_id, quantity) VALUES
- (1, 4, 2), (1, 5, 1), (2, 1, 1), (2, 2, 1), (3, 4, 
+ (1, 4, 2), (1, 5, 1), (2, 1, 1), (2, 2, 1), (3, 4, 3);

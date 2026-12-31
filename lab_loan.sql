@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 29, 2026 at 02:33 AM
+-- Generation Time: Dec 31, 2026 at 07:26 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `lab_loan`
+-- Database: `lab_loan_test`
 --
 
 -- --------------------------------------------------------
@@ -30,7 +30,7 @@ SET time_zone = "+00:00";
 CREATE TABLE `categories` (
   `id` int(11) NOT NULL,
   `name` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `categories`
@@ -54,7 +54,7 @@ CREATE TABLE `equipment` (
   `code` varchar(20) NOT NULL,
   `name` varchar(100) NOT NULL,
   `quantity` int(11) NOT NULL DEFAULT 0 CHECK (`quantity` >= 0)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `equipment`
@@ -81,7 +81,7 @@ CREATE TABLE `loans` (
   `borrower_name` varchar(100) NOT NULL,
   `loan_date` date NOT NULL,
   `returned_at` datetime DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `loans`
@@ -102,7 +102,7 @@ CREATE TABLE `loan_items` (
   `loan_id` int(11) NOT NULL,
   `equipment_id` int(11) NOT NULL,
   `quantity` int(11) NOT NULL CHECK (`quantity` > 0)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `loan_items`
@@ -114,28 +114,6 @@ INSERT INTO `loan_items` (`loan_id`, `equipment_id`, `quantity`) VALUES
 (2, 1, 1),
 (2, 2, 1),
 (3, 4, 3);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `maintenance`
---
-
-CREATE TABLE `maintenance` (
-  `id` int(11) NOT NULL,
-  `equipment_id` int(11) NOT NULL,
-  `maintenance_date` date NOT NULL,
-  `notes` text DEFAULT NULL,
-  `cost` decimal(8,2) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `maintenance`
---
-
-INSERT INTO `maintenance` (`id`, `equipment_id`, `maintenance_date`, `notes`, `cost`) VALUES
-(1, 1, '2026-12-15', 'Pemeriksaan kabel', 50.00),
-(2, 4, '2026-12-16', 'Pembaikan Arduino', 80.00);
 
 --
 -- Indexes for dumped tables
@@ -170,13 +148,6 @@ ALTER TABLE `loan_items`
   ADD KEY `equipment_id` (`equipment_id`);
 
 --
--- Indexes for table `maintenance`
---
-ALTER TABLE `maintenance`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `equipment_id` (`equipment_id`);
-
---
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -184,7 +155,7 @@ ALTER TABLE `maintenance`
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `equipment`
@@ -197,12 +168,6 @@ ALTER TABLE `equipment`
 --
 ALTER TABLE `loans`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT for table `maintenance`
---
-ALTER TABLE `maintenance`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
@@ -220,12 +185,6 @@ ALTER TABLE `equipment`
 ALTER TABLE `loan_items`
   ADD CONSTRAINT `loan_items_ibfk_1` FOREIGN KEY (`loan_id`) REFERENCES `loans` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `loan_items_ibfk_2` FOREIGN KEY (`equipment_id`) REFERENCES `equipment` (`id`);
-
---
--- Constraints for table `maintenance`
---
-ALTER TABLE `maintenance`
-  ADD CONSTRAINT `maintenance_ibfk_1` FOREIGN KEY (`equipment_id`) REFERENCES `equipment` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
