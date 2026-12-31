@@ -1,4 +1,4 @@
-USE lab_loan_test;
+USE lab_loan;
 INSERT INTO categories (name) VALUES
  ('Rangkaian'), ('Elektronik'), ('Multimedia'), ('Perabot');
 -- quantity = unit yang boleh dipinjam sekarang | units available now
